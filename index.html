@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudySpark AI - Student Learning Assistant</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="dashboard">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <h2 class="logo">✦ StudySpark <span>AI</span></h2>
+
+        <p class="menu-title">WORKSPACE</p>
+
+        <button class="nav active" onclick="showPage('home', this)">⌂ Overview</button>
+        <button class="nav" onclick="showPage('tutor', this)">✧ AI Smart Tutor</button>
+        <button class="nav" onclick="showPage('quiz', this)">▤ Quiz Generator</button>
+        <button class="nav" onclick="showPage('notes', this)">▧ Notes Assistant</button>
+        <button class="nav" onclick="showPage('planner', this)">◷ Study Planner</button>
+        <button class="nav" onclick="showPage('progress', this)">↗ My Progress</button>
+
+        <div class="sidebar-bottom">
+            <h4>✦ Keep Learning!</h4>
+            <p>Small steps every day lead to big results.</p>
+            <div class="profile">
+                <div class="avatar">S</div>
+                <div>
+                    <b>Student</b>
+                    <small>Learning Space</small>
+                </div>
+            </div>
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <header class="topbar">
+            <h3 id="page-heading">Overview</h3>
+            <div class="user">✦ AI Learning Space</div>
+        </header>
+
+        <!-- HOME -->
+        <section id="home" class="page active">
+
+            <div class="hero">
+                <div>
+                    <small>YOUR PERSONAL AI LEARNING COMPANION</small>
+                    <h1>Learn Smarter.<br><span>Grow Faster.</span></h1>
+                    <p>
+                        Your ideas, your pace, your progress.
+                        Let AI make every study session meaningful.
+                    </p>
+                    <button onclick="showPage('tutor')">
+                        Start Learning →
+                    </button>
+                </div>
+
+                <div class="hero-icon">✦</div>
+            </div>
+
+            <h2 class="section-heading">What would you like to do?</h2>
+
+            <div class="cards">
+
+                <div class="card purple" onclick="showPage('tutor')">
+                    <h2>✧</h2>
+                    <h3>AI Smart Tutor</h3>
+                    <p>Understand difficult concepts with AI explanations.</p>
+                    <span>LEARN WITH AI →</span>
+                </div>
+
+                <div class="card orange" onclick="showPage('quiz')">
+                    <h2>▤</h2>
+                    <h3>Quiz Generator</h3>
+                    <p>Test your knowledge with smart questions.</p>
+                    <span>TEST YOURSELF →</span>
+                </div>
+
+                <div class="card blue" onclick="showPage('notes')">
+                    <h2>▧</h2>
+                    <h3>Notes Assistant</h3>
+                    <p>Make your study notes easier to understand.</p>
+                    <span>STUDY SIMPLER →</span>
+                </div>
+
+                <div class="card green" onclick="showPage('planner')">
+                    <h2>◷</h2>
+                    <h3>Study Planner</h3>
+                    <p>Create your personalized study schedule.</p>
+                    <span>PLAN YOUR DAY →</span>
+                </div>
+
+            </div>
+
+            <div class="welcome">
+                <h3>✦ Your Learning Journey</h3>
+                <p>Every question you ask is a step towards success.</p>
+                <h1 id="home-score">0%</h1>
+                <small>Quiz Accuracy</small>
+            </div>
+
+        </section>
+
+        <!-- AI TUTOR -->
+        <section id="tutor" class="page">
+
+            <div class="page-title">
+                <h1>AI Smart Tutor ✧</h1>
+                <p>Your personal AI-powered learning assistant.</p>
+            </div>
+
+            <div class="chat-container">
+
+                <div id="chat-box" class="chat-box">
+                    <div class="ai-message">
+                        <b>StudySpark AI ✦</b>
+                        <p>Hello! Welcome to your AI learning space.
+                        Ask me any subject-related question!</p>
+                    </div>
+                </div>
+
+                <div class="chat-input">
+                    <input type="text" id="question"
+                    placeholder="Ask your learning question...">
+
+                    <button onclick="askAI()">Send ↑</button>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- QUIZ -->
+        <section id="quiz" class="page">
+
+            <div class="page-title">
+                <h1>AI Quiz Generator</h1>
+                <p>Challenge yourself and improve your knowledge.</p>
+            </div>
+
+            <div class="tool-box">
+
+                <label>Enter your subject or topic</label>
+
+                <input type="text" id="topic"
+                placeholder="Example: Java Programming">
+
+                <button onclick="generateQuiz()">Generate Quiz ✦</button>
+
+                <div id="quiz-result"></div>
+
+            </div>
+
+        </section>
+
+        <!-- NOTES -->
+        <section id="notes" class="page">
+
+            <div class="page-title">
+                <h1>Smart Notes Assistant</h1>
+                <p>Convert your study materials into simple notes.</p>
+            </div>
+
+            <div class="tool-box">
+
+                <h3>Upload Your Study Notes</h3>
+
+                <input type="file" id="notes-file" accept=".pdf,.txt">
+
+                <button onclick="readNotes()">Upload Notes</button>
+
+                <div id="notes-result"></div>
+
+            </div>
+
+        </section>
+
+        <!-- PLANNER -->
+        <section id="planner" class="page">
+
+            <div class="page-title">
+                <h1>AI Study Planner</h1>
+                <p>Organize your study time effectively.</p>
+            </div>
+
+            <div class="tool-box">
+
+                <label>Subject Name</label>
+                <input type="text" id="subject"
+                placeholder="Enter your subject">
+
+                <label>Exam Date</label>
+                <input type="date" id="exam-date">
+
+                <button onclick="createPlan()">Create Study Plan</button>
+
+                <div id="plan-result"></div>
+
+            </div>
+
+        </section>
+
+        <!-- PROGRESS -->
+        <section id="progress" class="page">
+
+            <div class="page-title">
+                <h1>My Learning Progress ↗</h1>
+                <p>Track your learning performance.</p>
+            </div>
+
+            <div class="progress-cards">
+
+                <div class="card purple">
+                    <h2 id="quiz-count">0</h2>
+                    <p>Quizzes Completed</p>
+                </div>
+
+                <div class="card blue">
+                    <h2 id="correct-count">0</h2>
+                    <p>Correct Answers</p>
+                </div>
+
+                <div class="card green">
+                    <h2 id="accuracy">0%</h2>
+                    <p>Overall Accuracy</p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <footer>
+            Made with ✦ for Curious Minds | StudySpark AI
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
